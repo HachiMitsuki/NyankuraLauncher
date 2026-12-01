@@ -860,7 +860,7 @@ async function resolveDropinModsForUI(){
     CACHE_SETTINGS_MODS_DIR = path.join(ConfigManager.getInstanceDirectory(), serv.rawServer.id, 'mods')
     CACHE_DROPIN_MODS = DropinModUtil.scanForDropinMods(CACHE_SETTINGS_MODS_DIR, serv.rawServer.minecraftVersion)
 
-    // HachiCrauncher: distributed mods also live in mods/, so list only the player's own
+    // NyankuraLauncher (from HachiCrauncher): distributed mods also live in mods/, so list only the player's own
     // and mark the ones the host has tried on this server.
     const userModsCfg = serv.rawServer.hachiUserMods
     const checkedIds = new Set()
@@ -1491,7 +1491,7 @@ function populateAboutVersionInformation(){
  */
 function populateReleaseNotes(){
     $.ajax({
-        url: 'https://github.com/HachiMitsuki/HachiCrauncher/releases.atom',
+        url: 'https://github.com/HachiMitsuki/NyankuraLauncher/releases.atom',
         success: (data) => {
             const version = 'v' + remote.app.getVersion()
             const entries = $(data).find('entry')

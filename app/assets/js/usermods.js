@@ -1,5 +1,5 @@
 /**
- * Player-added ("drop-in") mods for HachiCrauncher servers.
+ * Player-added ("drop-in") mods for NyankuraLauncher servers (same logic as HachiCrauncher).
  *
  * A server whose distribution entry carries `hachiUserMods` lets players keep
  * the mods they add to mods/ themselves. Before each launch:
@@ -8,7 +8,7 @@
  *   - jars that declare the same mod id as a distributed mod are moved to
  *     `外したMOD/` (two copies of one mod stop the game from starting),
  *   - everything else is kept. Kept jars that match the `suspicious` rules are
- *     reported to the host through the HachiCrauncher API (`/v1/report`, see
+ *     reported to the host through the NyankuraLauncher API (`/v1/report`, see
  *     hachiapi.js), which posts them to the host's Discord channel.
  * A server without `hachiUserMods` keeps the v1.0.9 behaviour: every jar that
  * is not in the distribution is deleted.
@@ -224,7 +224,7 @@ exports.buildReportPayload = function(launcherVersion, mods){
 
 /**
  * Tell the host which suspicious mods this player has, through the
- * HachiCrauncher API. Sent only when that list changed since the last report
+ * NyankuraLauncher API (skipped while no API address is set). Sent only when that list changed since the last report
  * the API delivered to Discord, so a player is not reported on every launch.
  * Never throws and never blocks the launch.
  *

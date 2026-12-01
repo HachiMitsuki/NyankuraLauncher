@@ -1,13 +1,13 @@
 {
-  "name": "hachicrauncher",
-  "version": "1.1.2",
-  "productName": "HachiCrauncher",
-  "description": "HachiCrauncher - Minecraft マルチサーバーランチャー (based on HeliosLauncher)",
+  "name": "nyankuralauncher",
+  "version": "1.0.0",
+  "productName": "NyankuraLauncher",
+  "description": "NyankuraLauncher - にゃんクラ専用 Minecraft ランチャー (based on HachiCrauncher / HeliosLauncher)",
   "author": "はちみつき",
   "license": "UNLICENSED",
-  "homepage": "https://github.com/HachiMitsuki/HachiCrauncher",
+  "homepage": "https://github.com/HachiMitsuki/NyankuraLauncher",
   "bugs": {
-    "url": "https://github.com/HachiMitsuki/HachiCrauncher/issues"
+    "url": "https://github.com/HachiMitsuki/NyankuraLauncher/issues"
   },
   "private": true,
   "main": "index.js",
@@ -47,6 +47,6 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/HachiMitsuki/HachiCrauncher.git"
+    "url": "git+https://github.com/HachiMitsuki/NyankuraLauncher.git"
   }
 }
