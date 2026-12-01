@@ -1,5 +1,7 @@
-appId: 'hachicrauncher'
-productName: 'HachiCrauncher'
+# appId と productName は HachiCrauncher と別にする。インストール先・スタートメニュー・
+# アンインストールの登録・タスクバーのまとまりがこの 2 つで決まるので、同じ PC に並べても混ざらない
+appId: 'nyankuralauncher'
+productName: 'NyankuraLauncher'
 artifactName: '${productName}-setup-${version}.${ext}'
 
 copyright: 'Copyright © 2018-2026 Daniel Scalzi; © 2026 はちみつき'
@@ -50,7 +52,7 @@ linux:
 publish:
   - provider: github
     owner: HachiMitsuki
-    repo: HachiCrauncher
+    repo: NyankuraLauncher
     releaseType: release
 
 directories:

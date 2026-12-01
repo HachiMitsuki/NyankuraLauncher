@@ -7,7 +7,9 @@ const logger = LoggerUtil.getLogger('ConfigManager')
 
 const sysRoot = process.env.APPDATA || (process.platform == 'darwin' ? process.env.HOME + '/Library/Application Support' : process.env.HOME)
 
-const dataPath = path.join(sysRoot, '.helioslauncher')
+// ゲームのデータ置き場（MOD・Java・ワールド）。元の作り（.helioslauncher）のままだと HachiCrauncher と
+// 同じ所になって混ざるので、NyankuraLauncher 専用の名前にした（2026-12-01）。
+const dataPath = path.join(sysRoot, '.nyankuralauncher')
 
 const launcherDir = require('@electron/remote').app.getPath('userData')
 
@@ -202,7 +204,9 @@ exports.isFirstLaunch = function(){
  * @returns {string} The name of the folder.
  */
 exports.getTempNativeFolder = function(){
-    return 'WCNatives'
+    // 起動のたびに %TEMP% の下のこのフォルダを丸ごと消す（preloader.js）。HachiCrauncher と同じ 'WCNatives' のままだと、
+    // HachiCrauncher で遊んでいる最中に NyankuraLauncher を開いたとき、遊んでいるゲームの部品を消しにいくので分けた（2026-12-01）
+    return 'NyankuraNatives'
 }
 
 // System Settings (Unconfigurable on UI)

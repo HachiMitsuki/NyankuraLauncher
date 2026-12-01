@@ -1,5 +1,10 @@
 /**
- * ハチクランチャーの受付口（Cloudflare Worker "hachicrauncher-api"）とのやり取り。
+ * NyankuraLauncher の受付口（名簿の確かめ・怪しい MOD の知らせを受ける Cloudflare Worker）とのやり取り。
+ *
+ * にゃんクラ用の受付口はまだ無い（2026-12-01）。元の HachiCrauncher の受付口
+ * （hachicrauncher-api）には送らない。受付口のアドレスが決まったら、配布一覧の鯖の項目
+ * "hachiApi" に書くか、下の DEFAULT_API_BASE に入れる。どちらも空のあいだは何も送らず、
+ * 名簿の確かめと知らせは止まって、今までどおり起動する。
  *
  * 送るのは Minecraft の名前だけ。ログインの鍵（アクセストークン）はどこにも送らない。
  * 本人確認はしない（受付口から Mojang の確認を呼ぶと断られるため・2026-11-04 判断シート v2）。
@@ -16,7 +21,8 @@ const logger = LoggerUtil.getLogger('HachiApi')
 
 // 受付口のアドレス。配布一覧（distribution.json）の鯖の項目に "hachiApi" があればそちらを使う
 // （アドレスを変えたくなっても、ランチャーの更新なしで配布一覧の 1 行で変えられるように）。
-exports.DEFAULT_API_BASE = 'https://hachicrauncher.hachimitsuki.com'
+// にゃんクラ用の受付口は未定なので空（空のときは post が通信せずに失敗を返す）。
+exports.DEFAULT_API_BASE = ''
 
 const TIMEOUT_MS = 8000
 
@@ -32,7 +38,7 @@ exports.isWhitelistEnabled = function(server){
 }
 
 /**
- * この鯖で使う受付口のアドレス（末尾の / は付けない）。
+ * この鯖で使う受付口のアドレス（末尾の / は付けない）。どこにも決まっていなければ空文字。
  *
  * @param {Object} server The distribution server object.
  * @returns {string}
@@ -55,11 +61,16 @@ exports.apiBase = function(server){
  * @returns {Promise<Object>}
  */
 exports.post = async function(server, path, payload = {}){
+    const base = exports.apiBase(server)
+    if(!base){
+        // 受付口が決まっていない（にゃんクラ用はまだ無い）。呼び出し元はこの失敗を受け止めて起動を続ける
+        throw makeError('noapi', 0)
+    }
     const account = ConfigManager.getSelectedAccount()
     if(account == null || typeof account.displayName !== 'string'){
         throw makeError('account', 0)
     }
-    const res = await got.post(exports.apiBase(server) + path, {
+    const res = await got.post(base + path, {
         json: { ...payload, name: account.displayName },
         timeout: TIMEOUT_MS, throwHttpErrors: false, responseType: 'json', retry: 0
     })

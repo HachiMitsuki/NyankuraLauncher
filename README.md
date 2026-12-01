@@ -1,72 +1,76 @@
-<p align="center"><img src="./app/assets/images/SealCircle.png" width="140" height="140" alt="HachiCrauncher"></p>
+<h1 align="center">NyankuraLauncher（にゃんクラランチャー）</h1>
 
-<h1 align="center">HachiCrauncher</h1>
-
-<p align="center">🍯 友達と同じMODで遊ぶための、マルチサーバー対応マインクラフトランチャー</p>
-
-<p align="center">
-  <a href="https://github.com/HachiMitsuki/HachiCrauncher/releases/latest"><img src="https://img.shields.io/github/v/release/HachiMitsuki/HachiCrauncher?style=for-the-badge&label=最新版" alt="release"></a>
-  <a href="https://github.com/HachiMitsuki/HachiCrauncher/releases"><img src="https://img.shields.io/github/downloads/HachiMitsuki/HachiCrauncher/total?style=for-the-badge&label=DL数" alt="downloads"></a>
-  <img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="license">
-</p>
+<p align="center">🐱 にゃんクラのメンバーと参加者のための、Minecraft ランチャー</p>
 
 ---
 
-サーバーを選ぶだけで、必要な **MOD・NeoForge/Forge/Fabric・Java** を全部自動で用意してマインクラフトを起動するランチャー。MODの手動インストールは不要。**全員が同じMOD構成で同じサーバーに入れます。**
+サーバーを選ぶだけで、必要な **MOD・NeoForge/Forge/Fabric・Java** を自動で用意してマインクラフトを起動するランチャーです。
+はちみつきの **HachiCrauncher（ハチクランチャー）** を写して（フォークして）作りました。HachiCrauncher の機能はすべてそのまま入っています。
 
-## 📥 インストール（プレイヤー向け）
+> 今は準備中です。にゃんクラのサーバーの住所・MOD の構成・アイコンが決まってから、はちみつきが確かめて公開します。
 
-1. **[最新版をダウンロード](https://github.com/HachiMitsuki/HachiCrauncher/releases/latest)** → `Assets` 内の `HachiCrauncher-setup-x.x.x.exe` を実行
-2. 「Windows によって PC が保護されました」が出たら **「詳細情報」→「実行」**（ウイルスではありません）
-3. 自分の Microsoft アカウント（Java版所持）でログイン
-4. サーバーを選んで **「プレイ」** → MODが自動DLされてそのまま参加
+## HachiCrauncher と分けた物
 
-> 一度インストールすれば、以降はランチャーが **自動でアップデート** します。配るのはダウンロードリンク1つでOK。
+同じ PC に HachiCrauncher と NyankuraLauncher を両方入れても、設定・ゲームのデータ・更新が混ざらないように、次を分けました。
 
-## ✨ 特徴
+| 項目 | HachiCrauncher | NyankuraLauncher | 変えたファイル |
+| --- | --- | --- | --- |
+| アプリの名前 | HachiCrauncher | NyankuraLauncher | `package.json`・`electron-builder.yml` |
+| アプリの ID（インストール先・スタートメニュー・アンインストールの登録・タスクバーのまとまりがこれで決まる） | `hachicrauncher` | `nyankuralauncher` | `electron-builder.yml` |
+| 設定の置き場（ログイン情報・選んだ鯖など） | `%APPDATA%\HachiCrauncher` | `%APPDATA%\NyankuraLauncher` | `package.json` の productName から決まる |
+| ゲームのデータの置き場（MOD・Java・ワールド） | `%APPDATA%\.helioslauncher` | `%APPDATA%\.nyankuralauncher` | `app/assets/js/configmanager.js` |
+| ランチャーの更新の取得先（GitHub Releases） | HachiMitsuki/HachiCrauncher | HachiMitsuki/NyankuraLauncher | `electron-builder.yml`・`dev-app-update.yml`・`app/assets/js/scripts/uicore.js`・`app/assets/js/scripts/settings.js` |
+| 更新の一時置き場 | `hachicrauncher-updater` | `nyankuralauncher-updater` | `package.json` の name から決まる |
+| 配布一覧（distribution.json）の取得先 | hachicrauncher-distro の GitHub Pages | [nyankuralauncher-distro](https://github.com/HachiMitsuki/nyankuralauncher-distro) の GitHub Pages | `app/assets/js/distromanager.js` |
+| 試し用の配布一覧に切り替える環境変数 | `HACHICRAUNCHER_DEV_DISTRO` | `NYANKURALAUNCHER_DEV_DISTRO` | `app/assets/js/distromanager.js` |
+| 受付口（名簿の確かめ・怪しい MOD の知らせ） | hachicrauncher.hachimitsuki.com | **未定（空）**。空のあいだは送らず、今までどおり起動する | `app/assets/js/hachiapi.js` |
+| 画面の題・ようこそ文・リンク | HachiCrauncher | NyankuraLauncher・にゃんクラ | `app/assets/lang/_custom.toml`・`app/assets/lang/en_US.toml`・`app/assets/js/processbuilder.js` |
 
-- 🔒 **複数アカウント管理** — Microsoft（OAuth 2.0）ログイン対応。複数アカウントを登録して切り替え
-- 📂 **MOD自動同期** — サーバーを選ぶだけで必要なMODを自動DL・検証。壊れたファイルは自動で再取得
-- ☕ **Java自動セットアップ** — 適切なバージョンのJavaを自動インストール。事前準備不要
-- 🧩 **NeoForge / Forge / Fabric 対応** — モダンなMODローダーに対応
-- 🖥️ **マルチサーバー** — サーバーごとのプロファイルを切り替え。プレイヤー数も表示
-- 🔄 **自動アップデート** — ランチャー自身がワンクリックで最新化
+## 分けずにそのままにした物と理由
 
-## 🎮 対応サーバー
+- **鯖ごとの作業フォルダの中の決まったファイル名**（`hachicrauncher-shared-options.txt`・`hachicrauncher-shared-config.zip`・`.hachicrauncher-options.json`・`.hachicrauncher-config.json`・`.hachicrauncher-mods.json`）: 配布側の道具と決めてある名前です。ゲームのデータの置き場がもう別なので、混ざりません。
+- **配布一覧の拡張キーの名前**（`hachiUserMods`・`hachiWhitelist`・`hachiApi`）と `hachiapi.js` の名前: 配布一覧の決まった名前なので変えていません。
+- **Microsoft ログインの client ID**（`app/assets/js/ipcconstants.js`）: HachiCrauncher と同じく HeliosLauncher の試し用の ID のままです。自分の Azure アプリを作ったら差し替えます（手順は [`docs/HachiCrauncher-MicrosoftAuth.md`](./docs/HachiCrauncher-MicrosoftAuth.md)。名前は HachiCrauncher 用のままですが、手順は同じです）。
+- **アイコンの絵**（`build/icon.ico`・`build/icon.png`・`app/assets/images/SealCircle.png`・`SealCircle.ico`・`LoadingSeal.png`・`minecraft.icns`）: にゃんクラの絵が決まるまで HachiCrauncher の絵のままです。
 
-| サーバー | バージョン | MODローダー |
-| --- | --- | --- |
-| `hachi-neoforge-1.21.1` | Minecraft 1.21.1 | NeoForge 21.1.x |
+## にゃんクラ側で決めて差し替える所
 
-MOD構成は [hachicrauncher-distro](https://github.com/HachiMitsuki/hachicrauncher-distro) リポジトリで管理し、GitHub Pages から自動配信しています。
+| 決めること | 書く所 |
+| --- | --- |
+| サーバーの住所・Minecraft の版・MOD の構成 | 配布一覧のリポジトリ [nyankuralauncher-distro](https://github.com/HachiMitsuki/nyankuralauncher-distro) の `server.config.js`（`node gen_server.js` で distribution.json を作る） |
+| 受付口（名簿の確かめ・怪しい MOD の知らせ） | 配布一覧の鯖の項目 `hachiApi`（ランチャーの更新なしで変えられる）か、`app/assets/js/hachiapi.js` の `DEFAULT_API_BASE` |
+| アイコン | 上の 6 つの画像ファイル |
+| Microsoft ログインの client ID | `app/assets/js/ipcconstants.js` |
+| Discord の「プレイ中」の表示 | 配布一覧の `discord.clientId` |
 
-## 🛠️ 開発 / ビルド
+## 開発と組み立て
 
-**必要環境:** [Node.js](https://nodejs.org/) v22
+**必要な物:** [Node.js](https://nodejs.org/) v22
 
 ```bash
-git clone https://github.com/HachiMitsuki/HachiCrauncher.git
-cd HachiCrauncher
-npm install
-npm start          # 開発起動
+git clone https://github.com/HachiMitsuki/NyankuraLauncher.git
+cd NyankuraLauncher
+npm ci
+npm start          # 開発用に起動
 ```
 
-**インストーラをビルド:**
+- **試しの配布一覧を使う**: 環境変数 `NYANKURALAUNCHER_DEV_DISTRO=1` を付けて起動し、`%APPDATA%\NyankuraLauncher\distribution_dev.json` を置く（ゲームのデータの置き場 `%APPDATA%\.nyankuralauncher` ではない）。参加者の PC では設定しない。
+- **インストーラを作る**: `npm run dist:win`（Windows）・`npm run dist:mac`・`npm run dist:linux`。GitHub Releases への公開（リリース）は、はちみつきが確かめてから行う。
+- 開発者コンソールは `Ctrl + Shift + I`（コンソールに知らないコードを貼り付けないこと）
 
-| プラットフォーム | コマンド |
-| --- | --- |
-| Windows x64 | `npm run dist:win` |
-| macOS | `npm run dist:mac` |
-| Linux x64 | `npm run dist:linux` |
+## HachiCrauncher の直しを取り込むとき
 
-- Microsoft ログイン用の Azure アプリ設定 → [`docs/HachiCrauncher-MicrosoftAuth.md`](./docs/HachiCrauncher-MicrosoftAuth.md)
-- 配信用 `distribution.json` の作り方 → [`docs/distro.md`](./docs/distro.md)
-- 開発者コンソールは `Ctrl + Shift + I`（コンソールに不明なコードを貼り付けないこと）
+このリポジトリには、HachiCrauncher を読むだけのつなぎ先 `hachicrauncher` を入れてあります（そちらへは送れない設定。HeliosLauncher の `upstream` も同じ）。
 
-## 🙏 クレジット
+```bash
+git fetch hachicrauncher
+git merge hachicrauncher/main   # 名前・取得先の行がぶつかったら、NyankuraLauncher 側の値を残す
+```
 
-HachiCrauncher は **[HeliosLauncher](https://github.com/dscalzi/HeliosLauncher)**（MIT License, © Daniel "dscalzi" Scalzi / Aventium Softworks）をベースにした派生プロジェクトです。素晴らしいランチャーを公開してくれた原作者に感謝します。
+## クレジット
 
-## 📄 ライセンス
+NyankuraLauncher は **HachiCrauncher**（はちみつき）を写して作り、HachiCrauncher は **[HeliosLauncher](https://github.com/dscalzi/HeliosLauncher)**（MIT License, © Daniel "dscalzi" Scalzi / Aventium Softworks）をもとにしています。原作者に感謝します。
 
-[MIT License](./LICENSE.txt) — ベースである HeliosLauncher のライセンスを継承しています。
+## ライセンス
+
+[MIT License](./LICENSE.txt) — もとの HeliosLauncher のライセンスを受け継いでいます。
